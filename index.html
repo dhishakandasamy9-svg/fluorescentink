@@ -551,7 +551,7 @@ else{var w=window.open(IG,"_blank"),ok=false;if(navigator.clipboard&&navigator.c
 t.textContent=ok?"Order copied. Paste it in my Instagram DM and send.":"Open the DM and type your order.";openTy(nm,"ig",IG,ok)}});
 
 /* ===== LIVE EDITING FROM GOOGLE SHEET ===== */
-var SHEET_ID="PASTE_YOUR_SHEET_ID_HERE"; // see the guide: the long code in your Google Sheet link
+var SHEET_ID="183dZx3kI0S7AsnRupbG717nhMZG_kabqn71i1emtxRc"; // see the guide: the long code in your Google Sheet link
 function parseCSV(t){var rows=[],r=[],f="",q=false,i,ch;for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}else if(ch=='"')q=true;else if(ch==","){r.push(f);f=""}else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;r.push(f);f="";rows.push(r);r=[]}else f+=ch}if(f!==""||r.length){r.push(f);rows.push(r)}
  if(!rows.length)return[];var h=rows[0].map(function(x){return x.trim().toLowerCase()});return rows.slice(1).filter(function(r){return r.some(function(x){return x.trim()})}).map(function(r){var o={};h.forEach(function(k,j){o[k]=(r[j]||"").trim()});return o})}
 function tab(name){return fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&sheet="+encodeURIComponent(name)).then(function(r){if(!r.ok)throw 0;return r.text()}).then(parseCSV)}
