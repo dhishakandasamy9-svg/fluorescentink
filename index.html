@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Fluorescent Ink: custom portraits, memory sketches, artworks for sale and college drawing work for SRM students.">
+<title>Fluorescent Ink – custom sketches, portraits &amp; college drawing work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06050a;--card:#13111c;--line:#2c2840;--ink:#f6f4ff;--mute:#aaa6c4;--pink:#ff4fa3;--cyan:#35e0ff;--gold:#ffd23f;--mint:#5ef2b0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg)}
+body{display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.55;overflow:hidden;overscroll-behavior:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.px{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:700}
+header{flex:none;height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:8}
+header b{font-size:1.2rem;margin-right:auto}
+header b span{color:var(--pink)}
+.hb{font:600 .85rem Inter,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--pink);border-radius:99px;padding:5px 12px;cursor:pointer}
+#track{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;position:relative;z-index:1}
+#track::-webkit-scrollbar{display:none}
+.slide{position:relative;overflow:hidden;padding:90px 22px;display:flex;align-items:center}
+.slide::before{content:"";position:absolute;inset:0;background:radial-gradient(55vmax 55vmax at var(--gx,100%) 0%,color-mix(in srgb,var(--c) 28%,transparent),transparent 65%);pointer-events:none}
+.in{max-width:640px;width:100%;margin:0 auto;position:relative;z-index:2}
+h1{font-size:clamp(2.5rem,12vw,4.8rem);line-height:.98;margin:.2em 0}
+h1 em,h2 em{font-style:normal;color:var(--c)}
+h2{letter-spacing:.04em;font-size:clamp(1.9rem,8vw,3rem);line-height:1.08;margin:0 0 .4em;padding-right:90px}
+.tag{display:inline-block;font-size:.78rem;letter-spacing:.14em;color:var(--mute);border:1px solid var(--line);padding:4px 10px;border-radius:99px}
+.sub{font-size:1.1rem;color:var(--mute);max-width:34ch}
+.btn{display:inline-block;background:var(--pink);color:#12000a;border:0;border-radius:10px;padding:13px 22px;font:700 1rem Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;margin:8px 8px 4px 0}
+.btn.alt{background:transparent;border:2px solid var(--cyan);color:var(--ink)}
+.btn.wa{background:#12823f;color:#fff}
+.btn.ig{background:linear-gradient(45deg,#c4540c,#c42560,#6b34cf);color:#fff}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin:12px 0}
+.card::before{content:"";position:absolute;top:-1px;left:16px;width:64px;height:3px;background:var(--c)}
+.card h3{margin:0 0 6px;font-size:1.25rem;color:var(--gold)}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.card li:last-child{border:0}
+.card li{font-size:1.05rem}
+.card li span:last-child{font-weight:800;font-size:1.35rem;color:var(--mint);white-space:nowrap}
+.fine{font-size:.9rem;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips span{border:1px solid var(--c);border-radius:99px;padding:5px 12px;font-size:.88rem}
+.gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.tile{aspect-ratio:4/5;border:2px dashed var(--c);border-radius:8px;display:grid;place-items:center;text-align:center;padding:8px;font-size:.85rem;color:var(--mute);background:var(--card)}
+.tile img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+form{display:grid;gap:10px}
+label{display:grid;gap:4px;font-weight:500;font-size:.92rem}
+input,select,textarea{font:inherit;color:var(--ink);background:#000;border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
+.est{font-size:1.5rem;font-weight:800;color:var(--gold);letter-spacing:0}
+.toast{min-height:1.3em;color:var(--mint)}
+.steps{margin:0;padding-left:20px}.steps li{margin:4px 0}
+/* line art that draws itself, then shatters */
+.art{position:absolute;top:8px;right:4px;width:min(42vw,170px);z-index:1;pointer-events:none;color:var(--c)}
+.art.big{position:relative;top:auto;right:auto;width:min(78vw,320px);margin:18px auto 0}
+.sh{position:absolute;inset:0;filter:drop-shadow(0 0 5px var(--c))}
+.sh:first-child{position:relative}
+.sh svg{display:block;width:100%;height:auto;overflow:visible}
+.sh path{fill:none;stroke:var(--c);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.vis .sh path{animation:dr 1.6s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.sh:nth-child(1){clip-path:polygon(0 0,45% 0,35% 50%,0 40%)}
+.sh:nth-child(2){clip-path:polygon(45% 0,100% 0,100% 35%,60% 45%,35% 50%)}
+.sh:nth-child(3){clip-path:polygon(0 40%,35% 50%,30% 100%,0 100%)}
+.sh:nth-child(4){clip-path:polygon(35% 50%,60% 45%,65% 100%,30% 100%)}
+.sh:nth-child(5){clip-path:polygon(60% 45%,100% 35%,100% 100%,65% 100%)}
+/* pull to love */
+#pull{position:fixed;left:50%;top:60px;z-index:7;transform:translate(-50%,-90px);opacity:0;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--pink);border-radius:99px;padding:8px 16px;font-size:.9rem;pointer-events:none;transition:transform .3s,opacity .3s}
+#pull.drag{transition:none}
+#pull i{font-style:normal;color:var(--pink);font-size:1.2rem}
+#lv{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+#lv .bigh{position:absolute;left:0;top:0;font-size:96px;line-height:1;color:var(--pink);text-shadow:0 0 30px var(--pink)}
+#lv .msg{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));white-space:nowrap;font-size:1rem;color:var(--gold);background:rgba(19,17,28,.92);border:1px solid var(--pink);border-radius:99px;padding:7px 16px;box-shadow:0 0 18px #ff4fa355}
+.cur{display:inline-block;width:0;position:relative}
+.cur::after{content:"";position:absolute;left:1px;bottom:-.1em;width:.55em;height:1.05em;background:var(--mint);animation:cb 1s steps(1) infinite}
+@keyframes cb{50%{opacity:0}}
+
+.railw{position:relative}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 2px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:none;scroll-snap-align:center;transform-origin:center bottom;will-change:transform}
+.rail .tile{width:min(64vw,230px)}
+.rail .rv{width:min(72vw,270px);margin:0}
+.spk{position:absolute;inset:0;pointer-events:none;z-index:3}
+.spk i{position:absolute;font-style:normal;color:var(--c);text-shadow:0 0 8px var(--c)}
+.rv .st{color:var(--gold);letter-spacing:.1em}
+.rv p{margin:.4em 0}
+.rv small{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.sh path{stroke-dashoffset:0!important;animation:none!important}.in>*{opacity:1!important;transform:none!important;transition:none!important}.mouse::after{animation:none}}
+#glow{position:fixed;left:50%;top:20%;width:90vmax;height:90vmax;margin-left:-60vmax;border-radius:50%;filter:blur(110px);opacity:.22;background-color:#ff4fa3;transition:background-color 1s;z-index:0;pointer-events:none}
+#bar{position:fixed;left:0;right:0;top:calc(52px + env(safe-area-inset-top,0px));height:3px;z-index:8;background:linear-gradient(90deg,var(--pink),var(--cyan));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.in>*{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.in>*.vis{opacity:1;transform:none}
+.hero{min-height:100%;align-items:center;padding:112px 22px 70px}
+#heart{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;will-change:transform,opacity}
+.term{max-width:330px;margin:0 auto;background:rgba(8,6,14,.3);border:1px solid #ffffff26;border-radius:12px;overflow:hidden;backdrop-filter:blur(2px);font-family:ui-monospace,Menlo,Consolas,monospace;box-shadow:0 0 44px #ff4fa31f}
+.tb{display:flex;align-items:center;gap:7px;padding:7px 12px;border-bottom:1px solid #ffffff1f;color:var(--mute);font-size:.72rem}
+.tb i{width:11px;height:11px;border-radius:50%;display:block}
+.tbody{padding:10px 14px 12px}.tbody .btn{padding:8px 14px;font-size:.85rem;margin:4px 6px 2px 0}
+.tbody h1{font-size:clamp(1.25rem,5.5vw,1.8rem);margin:.1em 0 .3em;text-shadow:0 0 14px #000}
+.tbody p{margin:.35em 0;font-size:.76rem}
+.tbody b{color:var(--mint)}
+.st em{font-style:normal;color:var(--mint)}
+.mouse{position:absolute;left:50%;bottom:16px;width:24px;height:38px;margin-left:-12px;border:2px solid var(--mint);border-radius:14px;z-index:2}
+.mouse::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:var(--mint);animation:ms 1.4s infinite}
+@keyframes ms{to{transform:translateY(12px);opacity:0}}
+
+/* home jump nav */
+.jump{position:absolute;top:12px;left:0;right:0;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 14px}
+.jump button{font:600 .82rem Inter,system-ui,sans-serif;color:var(--ink);background:rgba(6,5,10,.6);backdrop-filter:blur(6px);border:1px solid var(--c);border-radius:99px;padding:9px 14px;min-height:40px;cursor:pointer;box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent);animation:jp 2.6s ease-in-out infinite;transition:transform .2s}
+.jump button:nth-child(2){animation-delay:.4s}.jump button:nth-child(3){animation-delay:.8s}
+.jump button:hover{transform:translateY(-2px)}
+@keyframes jp{50%{box-shadow:0 0 22px color-mix(in srgb,var(--c) 80%,transparent)}}
+@media (prefers-reduced-motion:reduce){.jump button{animation:none}}
+/* SRM callout */
+.srm{margin:0 0 14px;padding:14px 16px;border:1px solid var(--gold);border-radius:8px;background:linear-gradient(135deg,rgba(255,210,63,.14),rgba(53,224,255,.08));box-shadow:0 0 22px rgba(255,210,63,.14)}
+.srm b{display:block;color:var(--gold);font-size:1.02rem;letter-spacing:.03em}
+.srm p{margin:.35em 0 0;font-size:.95rem}
+/* artwork shop */
+.shop{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin:14px 0}
+.item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:6px;align-content:start}
+.item .tile{border-width:2px}
+.item h4{margin:2px 0 0;font-size:1rem}
+.item .pr{font-weight:700;font-size:1.2rem;color:var(--mint)}
+.item .btn{margin:0;padding:9px 10px;font-size:.85rem;text-align:center}
+.bargain h3{color:var(--c)}
+.quote.sp{font:700 1.2rem/1.35 Inter,system-ui,sans-serif;border-left-width:4px;color:#fff;background:rgba(0,0,0,.55);padding:12px 14px;border-radius:0 8px 8px 0}
+.quote.sp::before{content:"\2726 ";color:var(--c)}
+.quote.glit{background:linear-gradient(90deg,#ffd23f 0%,#fff3b0 50%,#ffd23f 100%) 0 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:600;filter:drop-shadow(0 0 6px rgba(255,210,63,.55));animation:shim 3s linear infinite}
+.quote.glit::before,.quote.glit::after{display:inline-block;color:#ffd23f;-webkit-text-fill-color:#ffd23f;animation:tw2 1.8s ease-in-out infinite}
+.quote.glit::before{content:"\2726";margin-right:8px}
+.quote.glit::after{content:"\2727";margin-left:8px;animation-delay:.7s}
+@keyframes shim{to{background-position:-220% 0}}
+@keyframes tw2{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.3) rotate(45deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.quote.glit,.quote.glit::before,.quote.glit::after{animation:none}}
+#rsp i{opacity:0;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){#rsp i{animation:none;opacity:.6}}
+
+/* logo button */
+header b button{all:unset;cursor:pointer;display:inline-block}
+header b button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* quotes */
+.quote{margin:12px 0;padding-left:12px;border-left:3px solid var(--c);color:var(--gold);font-size:.98rem}
+/* vertical reviews */
+.vlist{display:grid;gap:12px;max-height:min(50vh,340px);overflow-y:auto;margin:12px 0 4px;padding:2px 8px 6px 2px;scrollbar-width:thin;scrollbar-color:var(--pink) transparent}
+.vlist .card{margin:0}
+.vlist{overscroll-behavior:contain;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+.calc label{margin:8px 0}.calc .est{margin:6px 0}.calc .btn{margin-top:6px}
+.vlist::-webkit-scrollbar{width:6px}.vlist::-webkit-scrollbar-thumb{background:var(--pink);border-radius:9px}
+/* floating order button */
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:7;font:700 .9rem Inter,system-ui,sans-serif;color:#12000a;background:var(--pink);border:0;border-radius:99px;padding:11px 18px;min-height:44px;cursor:pointer;box-shadow:0 0 20px #ff4fa388;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s}
+.fab.on{opacity:1;visibility:visible;transform:none}
+/* follow-me doodle */
+.follow{display:flex;align-items:center;gap:10px;margin:16px 0 4px}
+.pencil{width:66px;flex:none;overflow:visible;transform-origin:50% 90%;animation:wig 2.2s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.bubble{position:relative;background:#fff;color:#12000a;font-weight:700;font-size:.92rem;line-height:1.3;border-radius:16px;padding:9px 13px;flex:1;max-width:190px}
+.bubble::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:#fff;border-left:0}
+.squig{width:32px;flex:none;overflow:visible;animation:bob 1.1s ease-in-out infinite}
+.squig path{fill:none;stroke:var(--pink);stroke-width:3;stroke-linecap:round;stroke-dasharray:2 7}
+.squig path.hd{fill:var(--pink);stroke:none;stroke-dasharray:none}
+@keyframes bob{50%{transform:translateY(8px)}}
+.btn.pulse{display:block;text-align:center;margin:6px 0 0;animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 #e4366bcc}100%{box-shadow:0 0 0 16px #e4366b00}}
+.hrt{position:absolute;color:var(--pink);font-style:normal;pointer-events:none;animation:fl 2.4s ease-in infinite}
+.fw{position:relative}
+@keyframes fl{0%{transform:translateY(0) scale(.5);opacity:0}25%{opacity:1}100%{transform:translateY(-34px) scale(1.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pencil,.squig,.btn.pulse,.hrt,.fab{animation:none;transition:none}}
+/* thank-you popup */
+.ty{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(3,2,8,.8);backdrop-filter:blur(3px)}
+.ty[hidden]{display:none}
+#tysp{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#tysp i{position:absolute;font-style:normal;text-shadow:0 0 8px currentColor}
+.tybox{position:relative;max-width:380px;width:100%;background:var(--card);border:1px solid var(--pink);border-radius:14px;padding:26px 22px 20px;text-align:center;box-shadow:0 0 50px #ff4fa355;animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.tybox h3{margin:0 0 6px;font-size:1.6rem;color:var(--gold);line-height:1.1;text-transform:uppercase}
+.tybox p{margin:.5em 0}
+.tybox .quote{text-align:left}
+@media (prefers-reduced-motion:reduce){.tybox{animation:none}}
+</style>
+</head>
+<body>
+<header><b class="px"><button type="button" data-go="0" aria-label="Fluorescent Ink, back to the top">FLUORESCENT <span>INK</span></button></b><button class="hb" id="hb">♥ Send love</button></header>
+<div id="glow"></div><div id="bar"></div>
+<div id="pull" aria-hidden="true"><i>♥</i><span id="pt">Pull down to send love</span></div>
+
+<noscript><p style="padding:16px;position:relative;z-index:9">This site needs JavaScript. You can still message me on WhatsApp: +91 93447 99329.</p></noscript>
+<main id="track" tabindex="0" aria-label="Fluorescent Ink website">
+
+<section class="slide hero" style="--c:#ff4fa3">
+<nav class="jump" aria-label="Jump to a section"><button data-go="srm" style="--c:#ffd23f">★ SRM students</button><button data-go="reviews" style="--c:#ff4fa3">★ Reviews</button><button data-go="buy" style="--c:#b6f23d">✦ Buy art</button><button data-go="order" style="--c:#ff8a3d">✎ Order</button></nav>
+<canvas id="heart" aria-hidden="true"></canvas>
+<div class="in">
+<div class="term"><div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>ink@fluorescent ~ /home</span></div>
+<div class="tbody">
+<h1 class="px">GOT AN IDEA?<br><em>I’LL MAKE IT GLOW.</em></h1>
+<p><b>$</b> Portraits, memory sketches and artworks, made just for you. College drawing work too.</p>
+<p class="st">[STATUS: <em>OPEN FOR ORDERS</em>] [FOCUS: <em>YOUR IDEA</em>]</p>
+<button class="btn" data-go="order">Order now</button><button class="btn alt" data-go="1">Explore</button>
+<p class="fine">Pull down at the top to send me some love ♥</p>
+</div></div>
+</div>
+<div class="mouse" aria-hidden="true"></div></section>
+
+<section class="slide" id="srm" style="--c:#ffd23f;--gx:0%">
+<div class="art" data-a="s"></div>
+<div class="in">
+<span class="tag">★ ESPECIALLY FOR SRM</span>
+<h2 class="px">ART FOR <em>SRM</em> STUDENTS</h2>
+<p class="sub">Portraits, memory sketches and artworks for any year, any department. Not from SRM? Welcome too.</p>
+<div class="chips"><span>1st year</span><span>2nd year</span><span>3rd year</span><span>4th year</span><span>Every department</span><span>Other colleges welcome</span></div>
+<div class="srm"><b class="px">ART FIRST. COLLEGE WORK TOO.</b><p>Order a portrait or a memory sketch. Or hand me your college drawing work and I will write or draw it neatly. I do the writing and drawing, not the answer-finding.</p></div>
+<button class="btn" data-go="portrait">See my art</button><a class="btn wa" id="srmwa" href="#" target="_blank" rel="noopener">Message me</a><button class="btn alt" data-go="college">College drawing prices</button>
+<p class="fine">SRM or not, share your year and department so I can help faster.</p>
+<p class="quote glit">POV: record book due tomorrow, and I’m the plot twist.</p>
+</div></section>
+
+<section class="slide" id="portrait" style="--c:#5ef2b0">
+<div class="art" data-a="o"></div>
+<div class="in">
+<h2 class="px">PORTRAIT <em>ART</em></h2>
+<div class="card"><ul>
+<li><span>Pencil portrait</span><span data-p="pencil" data-pre="from ₹">from ₹210</span></li>
+<li><span>Pen sketch portrait</span><span data-p="pen" data-pre="from ₹">from ₹210</span></li>
+<li><span>Anime / cartoon art</span><span data-p="anime" data-pre="from ₹">from ₹210</span></li>
+<li><span>Polaroid size</span><span data-p="polaroid" data-pre="₹">₹50</span></li></ul></div>
+<p class="fine">Detailed artwork: price varies by size and complexity.</p>
+<div class="chips"><span>A4 / A3 sheet</span><span>Time &amp; complexity</span><span>Materials &amp; detailing</span></div>
+<button type="button" class="btn svc" data-svc="Pencil portrait">Order a portrait</button>
+<p class="quote glit">Every face has a story worth drawing.</p>
+</div></section>
+
+<section class="slide" style="--c:#ffd23f;--gx:0%">
+<div class="art" data-a="f"></div>
+<div class="in">
+<h2 class="px">MEMORY <em>SKETCHES</em></h2>
+<div class="card"><ul>
+<li><span>Acrylic / A4 anime sketch</span><span data-p="acrylic" data-pre="from ₹">from ₹350</span></li>
+<li><span>Etched moments / custom sketch</span><span data-p="etched" data-pre="from ₹">from ₹250</span></li></ul>
+<p class="fine">Price may vary based on size and material. Custom ideas and concepts accepted.</p></div>
+<p class="sub">Tell me the moment. I’ll turn it into art.</p>
+<p class="quote glit">Some moments deserve more than a photo.</p>
+<button type="button" class="btn svc" data-svc="Etched moments / custom memory sketch">Order a memory sketch</button>
+</div></section>
+
+<section class="slide" style="--c:#9d7bff">
+<div class="art" data-a="a"></div>
+<div class="in">
+<h2 class="px">MY <em>DRAWINGS</em></h2>
+<p class="quote glit">A picture is worth a thousand words.</p>
+<p class="fine">Swipe sideways to see more ↔</p>
+<div class="railw"><div class="spk"></div><div class="rail" id="gal"></div></div>
+</div></section>
+
+<section class="slide" id="buy" style="--c:#b6f23d">
+<div class="art" data-a="t"></div>
+<div class="in">
+<h2 class="px">BUY MY <em>ARTWORK</em></h2>
+<p class="sub">Artworks I have already made. Pick one and it can be yours.</p>
+<p class="quote">Hang a little glow on your wall.</p>
+<div class="shop" id="shop"></div>
+<div class="card bargain"><h3 class="px">PRICE CAN BE BARGAINED</h3><p class="fine">Love a piece but the price feels high? Chat with me and we will settle on something fair.</p><a class="btn wa" id="bg" href="#" target="_blank" rel="noopener">Bargain on WhatsApp</a></div>
+</div></section>
+
+<section class="slide" id="college" style="--c:#35e0ff;--gx:0%">
+<div class="art" data-a="k"></div>
+<div class="in">
+<h2 class="px">COLLEGE<br><em>DRAWING</em></h2>
+<p class="sub">Open to everyone, SRM or any college.</p>
+<div class="card"><ul>
+<li><span>Single experiment</span><span data-p="exp" data-pre="₹">₹25</span></li>
+<li><span>Complete record / whole book</span><span data-p="rec" data-pre="₹">₹280</span></li>
+<li><span>Design thinking &amp; creative college work</span><span>Ask me ✦</span></li></ul></div>
+<div class="chips"><span>Assignment handwriting</span><span>Mechanical drawing</span><span>Architecture drawing</span><span>Chart paper work</span></div>
+<div class="card calc"><h3 class="px">QUICK PRICE CHECK</h3>
+<label>How many experiments do you need?<input id="ne" type="number" min="1" max="60" value="5" inputmode="numeric"></label>
+<div class="est" id="nr" role="status" aria-live="polite"></div>
+<p class="fine">Estimate only. I confirm the final price in chat.</p>
+<button type="button" class="btn svc" data-svc="Engineering: single experiment">Order college work</button></div>
+<p class="quote" id="q1"></p>
+<p class="fine">Tip: send a photo of the question, the sheet size and your deadline so I can price it faster.</p>
+</div></section>
+
+<section class="slide" id="reviews" style="--c:#ff4fa3;--gx:0%">
+<div class="art" data-a="r"></div>
+<div class="in">
+<h2 class="px">WHAT PEOPLE <em>SAY</em></h2>
+<p class="quote">Kind words from people who got their glow.</p>
+<p class="fine">Scroll inside the box to read more ↕</p>
+<div class="railw"><div class="spk" id="rsp"></div><div class="vlist" id="rvs" tabindex="0" role="region" aria-label="Customer reviews"></div></div>
+<a class="btn alt" id="rvbtn" href="https://wa.me/919344799329?text=Hi!%20I%20want%20to%20leave%20a%20review%20for%20Fluorescent%20Ink%3A%0AName%3A%20%0AWhat%20I%20ordered%3A%20%0AMy%20review%3A%20" target="_blank" rel="noopener">Leave a review</a>
+</div></section>
+
+<section class="slide" id="order" style="--c:#ff8a3d;--gx:0%">
+<div class="art" data-a="p"></div>
+<div class="in">
+<h2 class="px">ORDER A <em>DRAWING</em></h2>
+<p class="quote">Got an idea? Let’s turn it into ink.</p>
+<div class="card">
+<form id="f">
+<label>Your name<input id="n" required="" autocomplete="name"></label>
+<label>Year &amp; department (optional)<input id="y" placeholder="e.g. 2nd year, ECE" autocomplete="off"></label>
+<label>What do you need?
+<select id="s">
+<option value="25|Engineering: single experiment">Engineering: single experiment</option>
+<option value="280|Engineering: complete record / whole book">Engineering: complete record / whole book</option>
+<option value="0|Mechanical / architecture drawing or design work">Mechanical / architecture drawing or design work</option>
+<option value="210|Pencil portrait" selected="">Pencil portrait</option>
+<option value="210|Pen sketch portrait">Pen sketch portrait</option>
+<option value="210|Anime / cartoon art">Anime / cartoon art</option>
+<option value="50|Polaroid portrait">Polaroid portrait</option>
+<option value="350|Acrylic / A4 anime sketch">Acrylic / A4 anime sketch</option>
+<option value="250|Etched moments / custom memory sketch">Etched moments / custom memory sketch</option>
+</select></label>
+<label>Sheet size<select id="z"><option>A4</option><option>A3</option><option>Chart paper</option><option>Not sure</option></select></label>
+<label>Your idea<textarea id="i" rows="3" placeholder="Describe the memory, photo or experiment. Mention style and colours."></textarea></label>
+<label>Needed by<input id="d" type="date"></label>
+<div>Estimate: <span class="est" id="p">from ₹210</span><div class="fine">I confirm the final price in chat.</div></div>
+<div><button class="btn wa" type="submit" data-via="wa">Send on WhatsApp</button><button class="btn ig" type="submit" data-via="ig">Send on Instagram</button></div>
+<div class="toast" id="t" role="status"></div>
+</form></div>
+</div></section>
+
+<section class="slide" style="--c:#ff3d5a">
+<div class="art" data-a="c"></div>
+<div class="in">
+<h2 class="px">LET’S <em>TALK</em></h2>
+<p class="quote">Slide into my DMs, bestie. I reply faster than your situationship ✦</p>
+<div class="card">
+<p style="margin:0 0 8px">Chat with me directly</p>
+<a class="btn wa" id="wa" href="https://wa.me/919344799329?text=Hi!%20I%20saw%20your%20art%20website%20and%20want%20to%20order%20a%20drawing." target="_blank" rel="noopener">WhatsApp +91 93447 99329</a>
+<div class="follow fw"><svg class="pencil" viewBox="0 0 90 120" aria-hidden="true">
+<path d="M30 50Q17 44 15 32" stroke="#ffd23f" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="14" cy="30" r="4" fill="#ffd23f"/>
+<path d="M60 58Q76 66 75 84" stroke="#ffd23f" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="75" cy="87" r="4" fill="#ffd23f"/>
+<rect x="30" y="4" width="30" height="14" rx="5" fill="#ff8fc4"/><rect x="30" y="18" width="30" height="8" fill="#c9ccd6"/>
+<rect x="30" y="26" width="30" height="52" fill="#ffd23f"/><rect x="30" y="26" width="8" height="52" fill="#f0b800"/>
+<path d="M30 78H60L45 104Z" fill="#f5d2a8"/><path d="M39.5 95H50.5L45 104Z" fill="#2a2438"/>
+<circle cx="39" cy="44" r="3.2" fill="#12000a"/><circle cx="51" cy="44" r="3.2" fill="#12000a"/><circle cx="40" cy="43" r="1" fill="#fff"/><circle cx="52" cy="43" r="1" fill="#fff"/>
+<path d="M40 52Q45 58 50 52" stroke="#12000a" stroke-width="2" fill="none" stroke-linecap="round"/>
+<ellipse cx="34" cy="52" rx="3.5" ry="2" fill="#ff6b9d"/><ellipse cx="56" cy="52" rx="3.5" ry="2" fill="#ff6b9d"/></svg><div class="bubble">psst… follow me on insta for new art ♥</div><svg class="squig" viewBox="0 0 34 80" aria-hidden="true"><path d="M17 4C5 14 29 22 17 32C7 40 25 46 17 56"/><path class="hd" d="M17 76C7 68 7 58 13 58C16 58 17 61 17 62C17 61 18 58 21 58C27 58 27 68 17 76Z"/></svg><i class="hrt" style="left:46px;top:6px">♥</i><i class="hrt" style="left:26px;top:20px;animation-delay:1.1s">♥</i></div>
+<a class="btn ig pulse" id="ig" href="https://www.instagram.com/fluorescent2007/" target="_blank" rel="noopener">Follow @fluorescent2007 on Instagram</a>
+</div>
+<div class="card"><h3 class="px">HOW IT WORKS</h3>
+<ol class="steps"><li>Fill the order form with your idea.</li><li>Send it to me on WhatsApp or Instagram.</li><li>I reply with the final price and time.</li><li>Pay, and I start drawing. You get progress photos.</li><li>Collect your art in college.</li></ol></div>
+</div></section>
+
+</main>
+
+<button type="button" class="fab" id="fab" data-go="order" aria-label="Jump to the order form">✎ Order</button>
+
+<div class="ty" id="ty" role="dialog" aria-modal="true" aria-labelledby="tyh" hidden>
+<div id="tysp" aria-hidden="true"></div>
+<div class="tybox" id="tybox">
+<h3 class="px" id="tyh">Thank you<span id="tyn"></span>!</h3>
+<p><b>Thanks for placing your order.</b></p>
+<p id="tym"></p>
+<p class="quote" id="tyq"></p>
+<a class="btn wa" id="tyre" href="#" target="_blank" rel="noopener">Open again</a><button type="button" class="btn alt" id="tyx">Close</button>
+</div></div>
+
+<div id="lv" aria-hidden="true"></div>
+
+<script>
+/* ============ EDIT HERE ============ */
+var PX={exp:25,rec:280};
+var PHONE="919344799329";                      // WhatsApp number with country code
+var IG="https://www.instagram.com/fluorescent2007/";
+// Your drawings: put an image link or data URI in src
+var WORKS=[{src:"",label:"Pencil portrait"},{src:"",label:"Anime sketch"},{src:"",label:"Watercolor butterfly"},{src:"",label:"Mechanical drawing"},{src:"",label:"Pen portrait"},{src:"",label:"Memory sketch"}];
+// Customer reviews: stars 1-5. These are SAMPLES, replace with real ones.
+var REVIEWS=[
+{name:"Customer name",tag:"Portrait order",stars:5,text:"Sample review: write what your customer said here."},
+{name:"Customer name",tag:"Record book",stars:5,text:"Sample review: a happy customer message goes here."},
+{name:"Customer name",tag:"Memory sketch",stars:5,text:"Sample review: add as many as you like."},
+{name:"Customer name",tag:"College drawing",stars:5,text:"Sample review: a student can say how the drawing work helped them."},
+{name:"Customer name",tag:"Artwork",stars:5,text:"Sample review: reviews scroll up and down inside this box."}];
+// Artworks for sale: image link or data URI in src, and your price in rupees
+var ARTS=[{src:"",title:"Artwork 1",price:500},{src:"",title:"Artwork 2",price:750},{src:"",title:"Artwork 3",price:1200},{src:"",title:"Artwork 4",price:350}];
+/* ================================== */
+var $=function(x){return document.getElementById(x)};
+function c(x,y,r){return"M"+(x-r)+" "+y+"a"+r+" "+r+" 0 1 0 "+2*r+" 0a"+r+" "+r+" 0 1 0 "+(-2*r)+" 0"}
+var ART={
+o:[c(100,78,32),"M60 78C58 26 142 26 140 78","M50 70H62V92H50Z","M138 70H150V92H138Z",c(89,76,3),c(111,76,3),"M90 90Q100 98 110 90","M44 150C50 122 76 114 100 114C124 114 150 122 156 150","M158 56L180 34L188 42L166 64Z","M158 56L156 68L166 64","M20 40V62",c(15,64,5),"M20 40L34 36V58",c(29,60,5)],
+k:["M40 138V32L152 138Z","M64 120V82L108 120Z","M122 40A38 38 0 0 1 160 78","M122 40V78H160"],
+a:["M100 24C55 24 25 54 25 90C25 124 54 140 80 135C96 132 90 118 100 115C116 112 126 126 146 120C166 114 175 96 175 80C175 46 145 24 100 24Z",c(64,70,7),c(96,50,7),c(132,54,7),c(152,84,7)],
+r:["M100 18L121 64L172 70L134 104L145 152L100 126L55 152L66 104L28 70L79 64Z"],
+c:["M30 22H170V106H96L60 140V106H30Z","M56 52H144","M56 74H116"],
+b:["M100 40V130","M100 70C60 10 10 20 20 65C25 90 70 95 100 80","M100 85C70 100 40 110 50 135C60 155 95 135 100 105","M100 70C140 10 190 20 180 65C175 90 130 95 100 80","M100 85C130 100 160 110 150 135C140 155 105 135 100 105","M100 40C95 25 85 18 78 14","M100 40C105 25 115 18 122 14",c(48,52,8),c(152,52,8)],
+g:[c(100,80,30),c(100,80,12),"M130 80L146 80","M70 80L54 80","M100 50L100 34","M100 110L100 126","M121 59L132 48","M79 59L68 48","M121 101L132 112","M79 101L68 112"],
+p:["M55 120L140 35L165 60L80 145Z","M55 120L35 150L80 145","M140 35L152 23L177 48L165 60","M70 105L95 130","M42 142L50 134"],
+s:["M100 35L170 65L100 95L30 65Z","M60 80V115C60 128 140 128 140 115V80","M170 65V105",c(170,110,5)],
+t:["M45 80L90 35H155V100L110 145Z",c(128,62,7),"M95 78H120","M92 94H132","M128 55C128 30 150 20 170 20"],
+f:["M45 20H155V140H45Z","M56 32H144V106H56Z","M56 106L88 72L110 94L124 82L144 106",c(122,52,8),"M100 128C88 120 88 112 94 112C97 112 100 115 100 117C100 115 103 112 106 112C112 112 112 120 100 128Z"],
+h:["M100 130C40 90 30 40 70 35C90 33 100 50 100 55C100 50 110 33 130 35C170 40 160 90 100 130Z","M70 55C62 58 60 68 66 76"]};
+document.querySelectorAll(".art").forEach(function(a){var p=ART[a.dataset.a];
+for(var k=0;k<5;k++){var d=document.createElement("div");d.className="sh";
+d.innerHTML='<svg viewBox="0 0 200 160" aria-hidden="true">'+p.map(function(s){return'<path d="'+s+'" pathLength="1"/>'}).join("")+'</svg>';
+d.querySelectorAll("path").forEach(function(e,i){e.style.animationDelay=(.1+i*.12)+"s"});a.appendChild(d)}});
+var tr=$("track"),sl=tr.querySelectorAll(".slide"),N=sl.length,cur=-1,OI=Array.prototype.indexOf.call(sl,$("order"));
+sl.forEach(function(x,i){var h=x.querySelector("h1,h2");if(h){h.id=h.id||"hd"+i;x.setAttribute("aria-labelledby",h.id)}});
+function go(i){var el=typeof i==="string"?$(i):sl[Math.max(0,Math.min(N-1,i))];if(el)tr.scrollTo({top:el.offsetTop,behavior:"smooth"})}
+// sideways rails with sparks
+function rail(el){var wrap=el.parentNode,sk=wrap.querySelector(".spk"),last=0,lt=0;
+function fx(){var w=el.clientWidth,mid=el.scrollLeft+w/2;Array.prototype.forEach.call(el.children,function(ch){var cc=ch.offsetLeft+ch.offsetWidth/2,d=(cc-mid)/w,a=Math.min(Math.abs(d),1);ch.style.transform="scale("+(1-a*.14)+") rotate("+(d*-6)+"deg)";ch.style.opacity=1-a*.45})}
+el.addEventListener("scroll",function(){fx();var now=Date.now(),dir=el.scrollLeft>last?1:-1;last=el.scrollLeft;if(now-lt<70)return;lt=now;
+for(var i=0;i<3;i++){var p=document.createElement("i");p.textContent=i%2?"\u2726":"\u2727";var W=wrap.clientWidth,H=wrap.clientHeight;
+p.style.cssText="left:"+(dir>0?W*.75+Math.random()*W*.25:Math.random()*W*.25)+"px;top:"+(Math.random()*H)+"px;font-size:"+(12+Math.random()*16)+"px";sk.appendChild(p);
+var a=p.animate([{transform:"scale(.2)",opacity:1},{transform:"translate("+(-dir*(30+Math.random()*50))+"px,"+(Math.random()*40-20)+"px) scale(1) rotate(90deg)",opacity:0}],{duration:700});a.onfinish=function(){this.effect.target.remove()}}});
+fx()}
+// scroll flow: glow colour follows the section, line art assembles as it arrives and scatters as it leaves
+var GC=["#ff4fa3","#ffd23f","#5ef2b0","#ffd23f","#9d7bff","#b6f23d","#35e0ff","#ff4fa3","#ff8a3d","#ff3d5a"];
+var OFF=[[-90,-110,-35],[110,-90,30],[-100,120,25],[10,150,-20],[110,110,40]];
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,arts=[].slice.call(tr.querySelectorAll(".art")),hv=$("heart"),heroOn=true;
+function flow(){var vh=tr.clientHeight,st=tr.scrollTop,k=0,y=st+vh*.5;
+$("bar").style.transform="scaleX("+(st/Math.max(1,tr.scrollHeight-vh))+")";
+sl.forEach(function(s,i){if(s.offsetTop<=y)k=i});
+if(k!==cur){cur=k;$("glow").style.backgroundColor=GC[k]}
+$("fab").classList.toggle("on",st>vh*.6&&k!==OI&&k!==N-1);
+$("glow").style.transform="translateY("+(st*.15)+"px)";
+var f=Math.min(st/vh,1.2);heroOn=f<1.1;hv.style.opacity=Math.max(0,1-f*1.1);hv.style.transform="scale("+(1+f*.35)+")";
+if(reduce)return;var top=tr.getBoundingClientRect().top;
+arts.forEach(function(a){var r=a.getBoundingClientRect(),c=r.top-top+r.height/2,p=1-Math.min(Math.abs(c-vh*.45)/(vh*.65),1);p=p*p*(3-2*p);
+for(var i=0;i<5;i++){var o=OFF[i],q=1-p,e=a.children[i];e.style.transform="translate("+o[0]*q+"px,"+o[1]*q+"px) rotate("+o[2]*q+"deg)";e.style.opacity=p}})}
+tr.addEventListener("scroll",flow);addEventListener("resize",flow);flow();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}})},{root:tr,threshold:.12});
+tr.querySelectorAll(".in").forEach(function(n){Array.prototype.forEach.call(n.children,function(el,i){el.style.transitionDelay=(i*.09)+"s";io.observe(el)})});
+arts.forEach(function(a){io.observe(a)});
+// 3D wireframe heart that forms itself on load
+(function(){var cx=hv.getContext("2d"),W=1,H=1,dpr=Math.min(devicePixelRatio||1,2);
+function size(){var r=hv.getBoundingClientRect();W=r.width;H=r.height;hv.width=W*dpr;hv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener("resize",size);
+function hx(t){return 16*Math.pow(Math.sin(t),3)}function hy(t){return 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)}
+var P=[],L=6,T=9,yc=-6;
+for(var i=0;i<=L+1;i++){var ph=Math.PI*i/(L+1),sc=Math.sin(ph),z=Math.cos(ph)*T,n=sc<.01?1:Math.max(6,Math.round(17*sc));
+for(var j=0;j<n;j++){var t=n===1?0:j/n*6.2832,x=n===1?0:hx(t)*sc,y=n===1?yc:yc+(hy(t)-yc)*sc;
+P.push({x:x,y:-y,z:z,sx:(Math.random()-.5)*150,sy:(Math.random()-.5)*150,sz:(Math.random()-.5)*150,d:.1+Math.random()*1.1,p:0})}}
+var E=[],seen={};
+P.forEach(function(a,i){P.map(function(b,j){return{j:j,d:j===i?1e9:Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)}}).sort(function(u,v){return u.d-v.d}).slice(0,4).forEach(function(m){var key=Math.min(i,m.j)*1000+Math.max(i,m.j);if(!seen[key]){seen[key]=1;E.push([i,m.j])}})});
+var t0=performance.now();
+function draw(now){var t=reduce?4:(now-t0)/1000;
+if(heroOn||reduce){cx.clearRect(0,0,W,H);
+var ry=t*.45+.3,rx=.22,cy_=H*.46,u=Math.min(W*1.2/36,H*.95/32)*(1+.03*Math.sin(t*4)),cr=Math.cos(ry),sr=Math.sin(ry),cxr=Math.cos(rx),sxr=Math.sin(rx),Q=[];
+P.forEach(function(a){var e=Math.min(Math.max((t-a.d)/1.7,0),1);e=1-Math.pow(1-e,3);a.p=e;
+var x=a.sx+(a.x-a.sx)*e,y=a.sy+(a.y-a.sy)*e,z=a.sz+(a.z-a.sz)*e,x1=x*cr+z*sr,z1=-x*sr+z*cr,y1=y*cxr-z1*sxr,z2=y*sxr+z1*cxr,f=70/(70+z2);
+Q.push({x:W/2+x1*u*f,y:cy_+y1*u*f,d:Math.min(Math.max((z2+14)/28,0),1)})});
+cx.lineWidth=1.2;cx.shadowBlur=7;
+E.forEach(function(e){var a=P[e[0]],b=P[e[1]],al=Math.min(a.p,b.p);if(al<.03)return;var A=Q[e[0]],B=Q[e[1]],d=1-(A.d+B.d)/2,r=Math.round(53+202*d),g=Math.round(224-145*d),bl=Math.round(255-92*d);
+cx.strokeStyle="rgba("+r+","+g+","+bl+","+al*(.3+.7*d)+")";cx.shadowColor="rgb("+r+","+g+","+bl+")";cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke()});
+cx.shadowBlur=10;cx.shadowColor="#fff";Q.forEach(function(q,i){cx.fillStyle="rgba(255,255,255,"+P[i].p*(.4+.6*(1-q.d))+")";cx.beginPath();cx.arc(q.x,q.y,1.8,0,6.2832);cx.fill()})}
+if(!reduce)requestAnimationFrame(draw)}
+requestAnimationFrame(draw)})();
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){var v=b.dataset.go;go(/^\d+$/.test(v)?+v:v)}});
+// arrow flies in from the bottom-left, heart from the top-right, heart splatters into sparkle hearts
+var loved=0,lvT;
+function love(silent){var o=$("lv"),W=innerWidth,H=innerHeight,cx=W/2,cy=H*.42,sx=-70,sy=H+70;clearTimeout(lvT);o.innerHTML="";
+var th=Math.atan2(cy-sy,cx-sx),dx=Math.cos(th)*61,dy=Math.sin(th)*61,D=reduce?1:800;
+var h=document.createElement("div");h.className="bigh";h.textContent="\u2665";o.appendChild(h);
+var ar=document.createElement("div");ar.style.cssText="position:absolute;left:0;top:0;width:130px;height:30px";
+ar.innerHTML='<svg width="130" height="30" viewBox="0 0 130 30"><path d="M8 15H114" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><path d="M126 15L108 5V25Z" fill="#ffd23f"/><path d="M8 15L2 5M8 15L2 25M20 15L14 5M20 15L14 25" stroke="#ff4fa3" stroke-width="3" stroke-linecap="round"/></svg>';o.appendChild(ar);
+var a1=ar.animate([{transform:"translate("+(sx-65)+"px,"+(sy-15)+"px) rotate("+th+"rad)"},{transform:"translate("+(cx-dx-65)+"px,"+(cy-dy-15)+"px) rotate("+th+"rad)"}],{duration:D,easing:"ease-in",fill:"forwards"});
+var hp="translate("+cx+"px,"+cy+"px) translate(-50%,-50%) ";
+var a2=h.animate([{transform:"translate("+(W+70)+"px,-70px) translate(-50%,-50%) rotate(40deg)"},{transform:hp+"rotate(0deg)"}],{duration:D,easing:"ease-in",fill:"forwards"});
+Promise.all([a1.finished,a2.finished]).then(function(){
+ar.animate([{opacity:1},{opacity:0}],{duration:450,delay:120,fill:"forwards"});
+h.animate([{transform:hp+"scale(1)",opacity:1},{transform:hp+"scale(1.5)",opacity:1,offset:.35},{transform:hp+"scale(0)",opacity:0}],{duration:320,fill:"forwards"});
+var rg=document.createElement("div");rg.style.cssText="position:absolute;left:"+cx+"px;top:"+cy+"px;width:20px;height:20px;margin:-10px 0 0 -10px;border:3px solid #ff4fa3;border-radius:50%;box-shadow:0 0 16px #ff4fa3";o.appendChild(rg);
+rg.animate([{transform:"scale(.4)",opacity:.9},{transform:"scale(9)",opacity:0}],{duration:650,easing:"ease-out",fill:"forwards"});
+var cols=["#ff4fa3","#ff3d5a","#ffd23f","#35e0ff","#ff8a3d","#ffffff"],ch=["\u2665","\u2665","\u2665","\u2726","\u2727"];
+for(var k=0;k<52;k++){var m=document.createElement("div"),col=cols[k%6];m.textContent=ch[k%5];
+m.style.cssText="position:absolute;left:"+cx+"px;top:"+cy+"px;line-height:1;font-size:"+(7+Math.random()*13)+"px;color:"+col+";text-shadow:0 0 8px "+col;o.appendChild(m);
+var an=Math.random()*6.283,d=70+Math.random()*200,ex=Math.cos(an)*d,ey=Math.sin(an)*d,rt=Math.random()*160-80;
+m.animate([{transform:"translate(-50%,-50%) scale(.2)",opacity:1},
+{transform:"translate(calc(-50% + "+ex+"px),calc(-50% + "+ey+"px)) rotate("+rt+"deg) scale(1.15)",opacity:1,offset:.55},
+{transform:"translate(calc(-50% + "+ex*1.12+"px),calc(-50% + "+(ey+80)+"px)) rotate("+rt*1.6+"deg) scale(.7)",opacity:0}],
+{duration:1000+Math.random()*700,delay:Math.random()*90,easing:"cubic-bezier(.15,.8,.3,1)",fill:"forwards"})}
+if(!silent){loved++;var ms=document.createElement("div");ms.className="msg px";ms.textContent="That\u2019s love at first sketch! \u2665 "+loved;o.appendChild(ms);
+ms.animate([{opacity:0,transform:"translate(-50%,10px)"},{opacity:1,transform:"translate(-50%,0)",offset:.2},{opacity:1,transform:"translate(-50%,0)",offset:.8},{opacity:0,transform:"translate(-50%,0)"}],{duration:2200,fill:"forwards"})}
+lvT=setTimeout(function(){o.innerHTML=""},2500)})}
+$("hb").onclick=function(){love()};
+// run it once when the page opens (no text, so the box and 3D heart stay clean)
+if(!reduce)setTimeout(function(){love(true)},700);
+// typewriter for the info box in slide 1
+(function(){var tb=document.querySelector(".tbody");if(!tb||reduce)return;
+var list=[];
+tb.querySelectorAll("h1,p").forEach(function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],n,first=true,dl=el.tagName==="H1"?55:13;
+while(n=w.nextNode())ns.push(n);
+ns.forEach(function(t){var fr=document.createDocumentFragment();
+t.nodeValue.split(/(\s+)/).forEach(function(tok){if(!tok)return;
+if(/^\s+$/.test(tok)){fr.appendChild(document.createTextNode(tok));return}
+Array.from(tok).forEach(function(chr){var sp=document.createElement("span");sp.textContent=chr;sp.style.visibility="hidden";fr.appendChild(sp);list.push({s:sp,d:dl+(first?220:0)});first=false})});
+t.parentNode.replaceChild(fr,t)})});
+var bt=tb.querySelectorAll(".btn");bt.forEach(function(b){b.style.visibility="hidden"});
+var cur=document.createElement("span");cur.className="cur";var i=0;
+function step(){if(i>=list.length){bt.forEach(function(b){b.style.visibility="";b.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:450})});return}
+var it=list[i++];it.s.style.visibility="";it.s.parentNode.insertBefore(cur,it.s.nextSibling);setTimeout(step,list[i]?list[i].d:0)}
+setTimeout(step,500)})();
+// pull down at the top
+var pl=$("pull"),y0=null,dy=0;
+tr.addEventListener("touchstart",function(e){y0=tr.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+tr.addEventListener("touchmove",function(e){if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(dy>0&&tr.scrollTop<=0){pl.classList.add("drag");pl.style.transform="translate(-50%,"+(Math.min(dy*.5,70)-90)+"px)";pl.style.opacity=Math.min(dy/80,1);$("pt").textContent=dy>110?"Let go to send love":"Pull down to send love"}},{passive:true});
+tr.addEventListener("touchend",function(){pl.classList.remove("drag");pl.style.transform="";pl.style.opacity="";if(y0!==null&&dy>110)love();y0=null;dy=0},{passive:true});
+// gallery, links, form
+var g=$("gal");function drawWorks(){g.innerHTML="";WORKS.forEach(function(w){var d=document.createElement("div");d.className="tile";if(w.src){var im=document.createElement("img");im.src=w.src;im.alt=w.label;d.appendChild(im)}else{d.textContent=w.label}g.appendChild(d)})}drawWorks();
+var rv=$("rvs");function drawRev(){rv.innerHTML="";REVIEWS.forEach(function(r){var d=document.createElement("div");d.className="card rv";var st="";for(var i=0;i<5;i++)st+=i<r.stars?"\u2605":"\u2606";
+d.innerHTML='<div class="st">'+st+'</div><p></p><small></small>';d.querySelector("p").textContent=r.text;d.querySelector("small").textContent=r.name+" · "+r.tag;rv.appendChild(d)})}drawRev();
+var rs=$("rsp"),sc=["\u2726","\u2727","\u2022"];for(var q=0;q<18;q++){var si=document.createElement("i");si.textContent=sc[q%3];si.style.cssText="left:"+Math.random()*95+"%;top:"+Math.random()*95+"%;font-size:"+(7+Math.random()*7)+"px;animation-delay:"+Math.random()*3+"s;animation-duration:"+(1.6+Math.random()*1.8)+"s";rs.appendChild(si)}
+rail(g);
+var sh=$("shop");function drawShop(){sh.innerHTML="";ARTS.forEach(function(a){var d=document.createElement("div");d.className="item";var t=document.createElement("div");t.className="tile";
+if(a.src){var im=document.createElement("img");im.src=a.src;im.alt=a.title;t.appendChild(im)}else{t.textContent="Your artwork here"}
+var h=document.createElement("h4");h.textContent=a.title;var p=document.createElement("div");p.className="pr";p.textContent=a.price?"\u20B9"+Number(a.price).toLocaleString("en-IN"):"Ask for price";
+var b=document.createElement("a");b.className="btn wa";b.textContent="Buy this";b.target="_blank";b.rel="noopener";
+b.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I am interested in your artwork \""+a.title+"\""+(a.price?" (listed at \u20B9"+a.price+")":"")+". Is it still available?");
+if(a.sold){b.textContent="Sold";b.removeAttribute("href");b.removeAttribute("target");b.style.opacity=".5";b.style.pointerEvents="none"}d.appendChild(t);d.appendChild(h);d.appendChild(p);d.appendChild(b);sh.appendChild(d)})}drawShop();
+$("bg").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I like one of your artworks and want to talk about the price.");
+$("rvbtn").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I want to leave a review for Fluorescent Ink:\nName: \nWhat I ordered: \nMy review: ");
+$("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I saw your art website and want to order a drawing.");$("ig").href=IG;
+var s=$("s"),p=$("p");function est(){var v=s.value.split("|")[0];p.textContent=v==="0"?"Ask me \u2726":"from \u20B9"+v}s.onchange=est;est();
+var via="wa";document.querySelectorAll("[data-via]").forEach(function(b){b.addEventListener("click",function(){via=b.dataset.via})});
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+$("d").min=today();
+$("srmwa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I need college drawing / assignment work.\nCollege: \nYear: \nDepartment: \nWhat I need written or drawn: ");
+// quick price check + one-tap service preselect
+function calc(){var n=Math.floor(+$("ne").value),o=$("nr");if(!(n>=1)){o.textContent="Enter a number";return}var tot=n*PX.exp;o.textContent=tot>=PX.rec?"Whole record \u20B9"+PX.rec+" is cheaper. Save \u20B9"+(tot-PX.rec):n+" \u00D7 \u20B9"+PX.exp+" = \u20B9"+tot}
+$("ne").oninput=calc;calc();
+document.querySelectorAll("[data-svc]").forEach(function(b){b.onclick=function(){for(var i=0;i<s.options.length;i++)if(s.options[i].text===b.dataset.svc){s.selectedIndex=i;break}est();go("order")}});
+// art quotes (shown on the college slide and in the thank-you popup)
+var QUOTES=["Art is just therapy with better lighting \u2726","It\u2019s giving masterpiece.","No thoughts, just shading.","Draw it like nobody\u2019s grading.","Main character energy, one sketch at a time.","Slay the blank page.","Messy lines, main character vibes.","Not me turning a deadline into a drawing.","Pen in hand, stress on pause.","Lowkey a whole vibe on paper.","Every artist was first an amateur. \u2013 Ralph Waldo Emerson","Every line is a little love letter to the paper \u2665"];
+function rq(){return QUOTES[Math.floor(Math.random()*QUOTES.length)]}
+$("q1").textContent="\u201C"+rq()+"\u201D";
+// thank-you popup with sprinkles
+var ty=$("ty"),tyFrom=null;
+function sprinkle(){if(reduce)return;var sp=$("tysp"),b=$("tybox").getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+50,W=innerWidth,cols=["#ff4fa3","#ffd23f","#35e0ff","#5ef2b0","#ff8a3d"],ch=["\u2726","\u2727","\u2665","\u2022","\u273A"];
+function mk(x,y,dx,dy,dur,delay){var p=document.createElement("i");p.textContent=ch[Math.floor(Math.random()*ch.length)];p.style.cssText="left:"+x+"px;top:"+y+"px;color:"+cols[Math.floor(Math.random()*cols.length)]+";font-size:"+(10+Math.random()*16)+"px";sp.appendChild(p);
+var a=p.animate([{transform:"translate(-50%,-50%) scale(.3)",opacity:1},{transform:"translate("+dx+"px,"+dy+"px) scale(1) rotate("+(Math.random()*200-100)+"deg)",opacity:1,offset:.55},{transform:"translate("+dx*1.15+"px,"+(dy+90)+"px) scale(.8)",opacity:0}],{duration:dur,delay:delay,easing:"cubic-bezier(.2,.8,.3,1)",fill:"both"});a.onfinish=function(){p.remove()}}
+for(var k=0;k<26;k++){var an=Math.random()*6.283,d=70+Math.random()*130;mk(cx,cy,Math.cos(an)*d,Math.sin(an)*d-40,1500+Math.random()*700,0)}
+for(var m=0;m<16;m++){mk(Math.random()*W,-10,(Math.random()-.5)*60,innerHeight*(.5+Math.random()*.5),2200+Math.random()*1200,300+Math.random()*900)}}
+function openTy(name,kind,url,copied){tyFrom=document.activeElement;$("tyn").textContent=name?", "+name:"";
+$("tym").textContent=kind==="wa"?"Last step: tap Send in WhatsApp so your order reaches me. I will reply with the final price and time.":(copied?"Your order is copied. Open my Instagram DM, paste it and hit send. I will reply with the final price and time.":"Open my Instagram DM and type your order. I will reply with the final price and time.");
+$("tyq").textContent="\u201C"+rq()+"\u201D";var re=$("tyre");re.href=url;re.textContent=kind==="wa"?"WhatsApp didn\u2019t open? Tap here":"Open Instagram";
+ty.hidden=false;$("tyx").focus();sprinkle()}
+function closeTy(){ty.hidden=true;$("tysp").innerHTML="";$("f").reset();est();if(tyFrom&&tyFrom.focus)tyFrom.focus()}
+$("tyx").onclick=closeTy;ty.addEventListener("click",function(e){if(e.target===ty)closeTy()});
+ty.addEventListener("keydown",function(e){if(e.key==="Escape"){closeTy();return}
+if(e.key==="Tab"){var f=[$("tyre"),$("tyx")],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[1].focus()}else if(!e.shiftKey&&i===1){e.preventDefault();f[0].focus()}}});
+$("f").addEventListener("submit",function(e){e.preventDefault();var nm=$("n").value.trim(),yr=$("y").value.trim();
+var msg="Hi! New order from your website.\nName: "+nm+(yr?"\nCollege year / dept: "+yr:"")+"\nService: "+s.value.split("|")[1]+"\nSize: "+$("z").value+"\nIdea: "+($("i").value||"-")+"\nNeeded by: "+($("d").value||"flexible"),t=$("t");
+if(via==="wa"){var u="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);t.textContent="Opening WhatsApp. Tap send to place your order.";window.open(u,"_blank");openTy(nm,"wa",u)}
+else{var w=window.open(IG,"_blank"),ok=false;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).catch(function(){});ok=true}
+t.textContent=ok?"Order copied. Paste it in my Instagram DM and send.":"Open the DM and type your order.";openTy(nm,"ig",IG,ok)}});
+
+/* ===== LIVE EDITING FROM GOOGLE SHEET ===== */
+var SHEET_ID="PASTE_YOUR_SHEET_ID_HERE"; // see the guide: the long code in your Google Sheet link
+function parseCSV(t){var rows=[],r=[],f="",q=false,i,ch;for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}else if(ch=='"')q=true;else if(ch==","){r.push(f);f=""}else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;r.push(f);f="";rows.push(r);r=[]}else f+=ch}if(f!==""||r.length){r.push(f);rows.push(r)}
+ if(!rows.length)return[];var h=rows[0].map(function(x){return x.trim().toLowerCase()});return rows.slice(1).filter(function(r){return r.some(function(x){return x.trim()})}).map(function(r){var o={};h.forEach(function(k,j){o[k]=(r[j]||"").trim()});return o})}
+function tab(name){return fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&sheet="+encodeURIComponent(name)).then(function(r){if(!r.ok)throw 0;return r.text()}).then(parseCSV)}
+function fixImg(u){var m=u.match(/drive\.google\.com\/file\/d\/([^\/]+)/)||u.match(/drive\.google\.com\/open\?id=([^&]+)/);return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1000":u}
+function replaceText(pairs){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode.nodeName;return /SCRIPT|STYLE|NOSCRIPT|TEXTAREA/.test(p)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,list=[];while(n=w.nextNode())list.push(n);list.forEach(function(n){pairs.forEach(function(p){if(p.find&&n.nodeValue.indexOf(p.find)>-1)n.nodeValue=n.nodeValue.split(p.find).join(p.replace)})})}
+if(SHEET_ID.indexOf("PASTE")<0){
+ tab("Artworks").then(function(r){ARTS=r.filter(function(x){return x.title&&!/^(hide|hidden)$/i.test(x.status||"")}).map(function(x){return{src:fixImg(x.image||""),title:x.title,price:parseInt((x.price||"").replace(/[^0-9]/g,""),10)||0,sold:/^sold$/i.test(x.status||"")}});drawShop()}).catch(function(){});
+ tab("Gallery").then(function(r){WORKS=r.filter(function(x){return x.label||x.image}).map(function(x){return{src:fixImg(x.image||""),label:x.label||"Drawing"}});drawWorks()}).catch(function(){});
+ tab("Reviews").then(function(r){REVIEWS=r.filter(function(x){return x.text}).map(function(x){return{name:x.name||"Customer",tag:x.tag||"",stars:Math.max(1,Math.min(5,parseInt(x.stars,10)||5)),text:x.text}});drawRev()}).catch(function(){});
+ tab("Prices").then(function(r){var m={};r.forEach(function(x){var v=parseInt((x.price||"").replace(/[^0-9]/g,""),10);if(x.item&&v>=0)m[x.item.toLowerCase()]=v});
+  document.querySelectorAll("[data-p]").forEach(function(e){var v=m[e.dataset.p];if(v!=null)e.textContent=e.dataset.pre+v});
+  if(m.exp!=null)PX.exp=m.exp;if(m.rec!=null)PX.rec=m.rec;calc();
+  var map={pencil:"Pencil portrait",pen:"Pen sketch portrait",anime:"Anime / cartoon art",polaroid:"Polaroid portrait",acrylic:"Acrylic / A4 anime sketch",etched:"Etched moments / custom memory sketch",exp:"Engineering: single experiment",rec:"Engineering: complete record / whole book"};
+  for(var i=0;i<s.options.length;i++){var o=s.options[i];for(var k in map)if(map[k]===o.text&&m[k]!=null)o.value=m[k]+"|"+o.text}est()}).catch(function(){});
+ tab("Wording").then(function(r){replaceText(r.map(function(x){return{find:x["original text"]||x.find,replace:x["new text"]||x.replace||""}}))}).catch(function(){});
+}
+</script>
+
+
+</body></html>
