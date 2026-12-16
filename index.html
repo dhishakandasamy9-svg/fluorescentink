@@ -537,7 +537,6 @@ tr.addEventListener("touchend",function(){pl.classList.remove("drag");pl.style.t
 // gallery, links, form
 var g=$("gal");function drawWorks(){g.innerHTML="";WORKS.forEach(function(w){var d=document.createElement("div");d.className="tile";if(w.src){var im=document.createElement("img");im.src=w.src;im.alt=w.label;d.appendChild(im)}else{d.textContent=w.label}g.appendChild(d)})}drawWorks();
 rail(g);
-
 var rv=$("rvs");function drawRev(){rv.innerHTML="";if(!REVIEWS.length){rv.innerHTML='<div class="card rv"><p>No reviews yet. Be the first to share your glow \u2665</p></div>';return}REVIEWS.forEach(function(r){var d=document.createElement("div");d.className="card rv";var st="";for(var i=0;i<5;i++)st+=i<r.stars?"\u2605":"\u2606";
 d.innerHTML='<div class="st">'+st+'</div><p></p><small></small>';d.querySelector("p").textContent=r.text;d.querySelector("small").textContent=r.name+" · "+r.tag;rv.appendChild(d)})}drawRev();
 var rs=$("rsp"),sc=["\u2726","\u2727","\u2022"];for(var q=0;q<18;q++){var si=document.createElement("i");si.textContent=sc[q%3];si.style.cssText="left:"+Math.random()*95+"%;top:"+Math.random()*95+"%;font-size:"+(7+Math.random()*7)+"px;animation-delay:"+Math.random()*3+"s;animation-duration:"+(1.6+Math.random()*1.8)+"s";rs.appendChild(si)}
