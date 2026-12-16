@@ -119,7 +119,12 @@ input,select,textarea{font:inherit;color:var(--ink);background:#000;border:1px s
 .srm b{display:block;color:var(--gold);font-size:1.02rem;letter-spacing:.03em}
 .srm p{margin:.35em 0 0;font-size:.95rem}
 /* artwork shop */
-.shop{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin:14px 0}
+.shop{margin:14px 0}
+[hidden]{display:none!important}
+.pfil{margin:12px 0}.pfil input[type=range]{padding:0;accent-color:#b6f23d;background:none;border:0}
+.pfil .rg{display:flex;justify-content:space-between;font-weight:700;color:var(--mint)}
+.rail .item{width:min(68vw,250px);box-sizing:border-box}
+.rail .item .tile{width:100%}
 .item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:6px;align-content:start}
 .item .tile{border-width:2px}
 .item h4{margin:2px 0 0;font-size:1rem}
@@ -212,7 +217,7 @@ header b button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <h2 class="px">ART FOR <em>SRM</em> STUDENTS</h2>
 <p class="sub">Portraits, memory sketches and artworks for any year, any department. Not from SRM? Welcome too.</p>
 <div class="chips"><span>1st year</span><span>2nd year</span><span>3rd year</span><span>4th year</span><span>Every department</span><span>Other colleges welcome</span></div>
-<div class="srm"><b class="px">ART FIRST. COLLEGE WORK TOO.</b><p>Order a portrait or a memory sketch. Or hand me your college drawing work and I will write or draw it neatly. I do the writing and drawing, not the answer-finding.</p></div>
+<div class="srm"><b class="px">ART FIRST. COLLEGE WORK TOO.</b><p>Order a portrait or a memory sketch. Need drawing and writing help for college work? I can help with neat drawing and handwriting.</p></div>
 <button class="btn" data-go="portrait">See my art</button><a class="btn wa" id="srmwa" href="#" target="_blank" rel="noopener">Message me</a><button class="btn alt" data-go="college">College drawing prices</button>
 <p class="fine">SRM or not, share your year and department so I can help faster.</p>
 <p class="quote glit">POV: record book due tomorrow, and I’m the plot twist.</p>
@@ -246,6 +251,21 @@ header b button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <button type="button" class="btn svc" data-svc="Etched moments / custom memory sketch">Order a memory sketch</button>
 </div></section>
 
+<section class="slide" id="digital" style="--c:#35e0ff;--gx:0%">
+<div class="art" data-a="k"></div>
+<div class="in">
+<h2 class="px">DIGITAL <em>ART</em></h2>
+<p class="sub">Delivered online as a file on WhatsApp. No courier, no waiting.</p>
+<div class="card"><ul>
+<li><span>Face sketch</span><span data-p="dface" data-pre="from ₹">from ₹199</span></li>
+<li><span>Colour sketch</span><span data-p="dcolour" data-pre="from ₹">from ₹299</span></li>
+<li><span>Cartoon art</span><span data-p="dcartoon" data-pre="from ₹">from ₹249</span></li>
+<li><span>Memory sketch</span><span data-p="dmemory" data-pre="from ₹">from ₹349</span></li></ul></div>
+<div class="chips"><span>A4</span><span>A3</span><span>Landscape</span><span>Portrait</span><span>Sent as a doc on WhatsApp</span></div>
+<button type="button" class="btn svc" data-svc="Digital face sketch">Order digital art</button>
+<p class="quote glit">Cheap, quick and still made with heart.</p>
+</div></section>
+
 <section class="slide" style="--c:#9d7bff">
 <div class="art" data-a="a"></div>
 <div class="in">
@@ -261,7 +281,13 @@ header b button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <h2 class="px">BUY MY <em>ARTWORK</em></h2>
 <p class="sub">Artworks I have already made. Pick one and it can be yours.</p>
 <p class="quote">Hang a little glow on your wall.</p>
-<div class="shop" id="shop"></div>
+<div class="card pfil" id="pfil"><h3 class="px">YOUR BUDGET</h3>
+<div class="rg"><span id="plo"></span><span id="phi"></span></div>
+<label>From<input type="range" id="rmin" aria-label="Minimum price"></label>
+<label>Up to<input type="range" id="rmax" aria-label="Maximum price"></label>
+<p class="fine" id="pcount"></p><button type="button" class="btn alt" id="prst">Show all</button></div>
+<p class="fine">Swipe sideways to see more ↔</p>
+<div class="railw"><div class="spk"></div><div class="rail" id="shop"></div></div>
 <div class="card bargain"><h3 class="px">PRICE CAN BE BARGAINED</h3><p class="fine">Love a piece but the price feels high? Chat with me and we will settle on something fair.</p><a class="btn wa" id="bg" href="#" target="_blank" rel="noopener">Bargain on WhatsApp</a></div>
 </div></section>
 
@@ -291,7 +317,14 @@ header b button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <p class="quote">Kind words from people who got their glow.</p>
 <p class="fine">Scroll inside the box to read more ↕</p>
 <div class="railw"><div class="spk" id="rsp"></div><div class="vlist" id="rvs" tabindex="0" role="region" aria-label="Customer reviews"></div></div>
-<a class="btn alt" id="rvbtn" href="https://wa.me/919344799329?text=Hi!%20I%20want%20to%20leave%20a%20review%20for%20Fluorescent%20Ink%3A%0AName%3A%20%0AWhat%20I%20ordered%3A%20%0AMy%20review%3A%20" target="_blank" rel="noopener">Leave a review</a>
+<button type="button" class="btn alt" id="rvbtn">Write a review</button>
+<div class="card" id="rvf" hidden><form id="rf">
+<label>Your name<input id="rn" required maxlength="40" autocomplete="name"></label>
+<label>What did you order? (optional)<input id="ro" maxlength="60"></label>
+<label>Rating<select id="rr"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label>
+<label>Your review<textarea id="rt" rows="3" required minlength="5" maxlength="300"></textarea></label>
+<input id="rh" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button class="btn" type="submit">Post my review</button><p class="fine" id="rmsg" role="status"></p></form></div>
 </div></section>
 
 <section class="slide" id="order" style="--c:#ff8a3d;--gx:0%">
@@ -314,8 +347,12 @@ header b button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <option value="50|Polaroid portrait">Polaroid portrait</option>
 <option value="350|Acrylic / A4 anime sketch">Acrylic / A4 anime sketch</option>
 <option value="250|Etched moments / custom memory sketch">Etched moments / custom memory sketch</option>
+<option value="199|Digital face sketch">Digital face sketch</option>
+<option value="299|Digital colour sketch">Digital colour sketch</option>
+<option value="249|Digital cartoon art">Digital cartoon art</option>
+<option value="349|Digital memory sketch">Digital memory sketch</option>
 </select></label>
-<label>Sheet size<select id="z"><option>A4</option><option>A3</option><option>Chart paper</option><option>Not sure</option></select></label>
+<label>Sheet size<select id="z"><option>A4</option><option>A3</option><option>A4 landscape</option><option>A4 portrait</option><option>A3 landscape</option><option>A3 portrait</option><option>Chart paper</option><option>Not sure</option></select></label>
 <label>Your idea<textarea id="i" rows="3" placeholder="Describe the memory, photo or experiment. Mention style and colours."></textarea></label>
 <label>Needed by<input id="d" type="date"></label>
 <div>Estimate: <span class="est" id="p">from ₹210</span><div class="fine">I confirm the final price in chat.</div></div>
@@ -363,6 +400,7 @@ header b button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 <div id="lv" aria-hidden="true"></div>
 
+<script src="config.js"></script>
 <script>
 /* ============ EDIT HERE ============ */
 var PX={exp:25,rec:280};
@@ -370,13 +408,8 @@ var PHONE="919344799329";                      // WhatsApp number with country c
 var IG="https://www.instagram.com/fluorescent2007/";
 // Your drawings: put an image link or data URI in src
 var WORKS=[{src:"",label:"Pencil portrait"},{src:"",label:"Anime sketch"},{src:"",label:"Watercolor butterfly"},{src:"",label:"Mechanical drawing"},{src:"",label:"Pen portrait"},{src:"",label:"Memory sketch"}];
-// Customer reviews: stars 1-5. These are SAMPLES, replace with real ones.
-var REVIEWS=[
-{name:"Customer name",tag:"Portrait order",stars:5,text:"Sample review: write what your customer said here."},
-{name:"Customer name",tag:"Record book",stars:5,text:"Sample review: a happy customer message goes here."},
-{name:"Customer name",tag:"Memory sketch",stars:5,text:"Sample review: add as many as you like."},
-{name:"Customer name",tag:"College drawing",stars:5,text:"Sample review: a student can say how the drawing work helped them."},
-{name:"Customer name",tag:"Artwork",stars:5,text:"Sample review: reviews scroll up and down inside this box."}];
+// Customer reviews come from the Google Sheet (Reviews tab and the review form).
+var REVIEWS=[];
 // Artworks for sale: image link or data URI in src, and your price in rupees
 var ARTS=[{src:"",title:"Artwork 1",price:500},{src:"",title:"Artwork 2",price:750},{src:"",title:"Artwork 3",price:1200},{src:"",title:"Artwork 4",price:350}];
 /* ================================== */
@@ -503,18 +536,26 @@ tr.addEventListener("touchmove",function(e){if(y0===null)return;dy=Math.max(0,e.
 tr.addEventListener("touchend",function(){pl.classList.remove("drag");pl.style.transform="";pl.style.opacity="";if(y0!==null&&dy>110)love();y0=null;dy=0},{passive:true});
 // gallery, links, form
 var g=$("gal");function drawWorks(){g.innerHTML="";WORKS.forEach(function(w){var d=document.createElement("div");d.className="tile";if(w.src){var im=document.createElement("img");im.src=w.src;im.alt=w.label;d.appendChild(im)}else{d.textContent=w.label}g.appendChild(d)})}drawWorks();
-var rv=$("rvs");function drawRev(){rv.innerHTML="";REVIEWS.forEach(function(r){var d=document.createElement("div");d.className="card rv";var st="";for(var i=0;i<5;i++)st+=i<r.stars?"\u2605":"\u2606";
+rail(g);
+
+var rv=$("rvs");function drawRev(){rv.innerHTML="";if(!REVIEWS.length){rv.innerHTML='<div class="card rv"><p>No reviews yet. Be the first to share your glow \u2665</p></div>';return}REVIEWS.forEach(function(r){var d=document.createElement("div");d.className="card rv";var st="";for(var i=0;i<5;i++)st+=i<r.stars?"\u2605":"\u2606";
 d.innerHTML='<div class="st">'+st+'</div><p></p><small></small>';d.querySelector("p").textContent=r.text;d.querySelector("small").textContent=r.name+" · "+r.tag;rv.appendChild(d)})}drawRev();
 var rs=$("rsp"),sc=["\u2726","\u2727","\u2022"];for(var q=0;q<18;q++){var si=document.createElement("i");si.textContent=sc[q%3];si.style.cssText="left:"+Math.random()*95+"%;top:"+Math.random()*95+"%;font-size:"+(7+Math.random()*7)+"px;animation-delay:"+Math.random()*3+"s;animation-duration:"+(1.6+Math.random()*1.8)+"s";rs.appendChild(si)}
-rail(g);
-var sh=$("shop");function drawShop(){sh.innerHTML="";ARTS.forEach(function(a){var d=document.createElement("div");d.className="item";var t=document.createElement("div");t.className="tile";
+var rmin=$("rmin"),rmax=$("rmax");
+function lbls(){$("plo").textContent="\u20B9"+Number(rmin.value).toLocaleString("en-IN");$("phi").textContent="\u20B9"+Number(rmax.value).toLocaleString("en-IN")}
+function setBounds(){var ps=ARTS.map(function(a){return Number(a.price)||0}).filter(function(v){return v>0}),f=$("pfil");if(ps.length<2){f.style.display="none";return}f.style.display="";var lo=Math.floor(Math.min.apply(null,ps)/50)*50,hi=Math.ceil(Math.max.apply(null,ps)/50)*50;rmin.min=rmax.min=lo;rmin.max=rmax.max=hi;rmin.step=rmax.step=10;rmin.value=lo;rmax.value=hi;lbls()}
+function filt(){if($("pfil").style.display==="none")return ARTS;var lo=+rmin.value,hi=+rmax.value;return ARTS.filter(function(a){var p=Number(a.price)||0;return !p||(p>=lo&&p<=hi)})}
+rmin.oninput=function(){if(+rmin.value>+rmax.value)rmax.value=rmin.value;lbls();drawShop()};
+rmax.oninput=function(){if(+rmax.value<+rmin.value)rmin.value=rmax.value;lbls();drawShop()};
+$("prst").onclick=function(){setBounds();drawShop()};
+var sh=$("shop");function drawShop(){sh.innerHTML="";filt().forEach(function(a){var d=document.createElement("div");d.className="item";var t=document.createElement("div");t.className="tile";
 if(a.src){var im=document.createElement("img");im.src=a.src;im.alt=a.title;t.appendChild(im)}else{t.textContent="Your artwork here"}
 var h=document.createElement("h4");h.textContent=a.title;var p=document.createElement("div");p.className="pr";p.textContent=a.price?"\u20B9"+Number(a.price).toLocaleString("en-IN"):"Ask for price";
 var b=document.createElement("a");b.className="btn wa";b.textContent="Buy this";b.target="_blank";b.rel="noopener";
 b.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I am interested in your artwork \""+a.title+"\""+(a.price?" (listed at \u20B9"+a.price+")":"")+". Is it still available?");
-if(a.sold){b.textContent="Sold";b.removeAttribute("href");b.removeAttribute("target");b.style.opacity=".5";b.style.pointerEvents="none"}d.appendChild(t);d.appendChild(h);d.appendChild(p);d.appendChild(b);sh.appendChild(d)})}drawShop();
+if(a.sold){b.textContent="Sold";b.removeAttribute("href");b.removeAttribute("target");b.style.opacity=".5";b.style.pointerEvents="none"}d.appendChild(t);d.appendChild(h);d.appendChild(p);d.appendChild(b);sh.appendChild(d)});$("pcount").textContent=sh.children.length?"Showing "+sh.children.length+" of "+ARTS.length+" artworks":"No artworks in this range. Try a wider budget.";sh.scrollLeft=0;sh.dispatchEvent(new Event("scroll"))}rail(sh);setBounds();drawShop();
 $("bg").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I like one of your artworks and want to talk about the price.");
-$("rvbtn").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I want to leave a review for Fluorescent Ink:\nName: \nWhat I ordered: \nMy review: ");
+$("rvbtn").dataset.wa="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I want to leave a review for Fluorescent Ink:\nName: \nWhat I ordered: \nMy review: ");
 $("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I saw your art website and want to order a drawing.");$("ig").href=IG;
 var s=$("s"),p=$("p");function est(){var v=s.value.split("|")[0];p.textContent=v==="0"?"Ask me \u2726":"from \u20B9"+v}s.onchange=est;est();
 var via="wa";document.querySelectorAll("[data-via]").forEach(function(b){b.addEventListener("click",function(){via=b.dataset.via})});
@@ -550,21 +591,35 @@ if(via==="wa"){var u="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);t.t
 else{var w=window.open(IG,"_blank"),ok=false;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).catch(function(){});ok=true}
 t.textContent=ok?"Order copied. Paste it in my Instagram DM and send.":"Open the DM and type your order.";openTy(nm,"ig",IG,ok)}});
 
+
+// reviews: visitors post straight from the site (Google Form); hide any later in the sheet
+var RF=null;(function(){var u=window.REVIEW_FORM;if(!u)return;try{var x=new URL(u),m={};x.searchParams.forEach(function(v,k){if(/^entry\./.test(k))m[v]=k});if(m.NAME&&m.REVIEW)RF={a:x.origin+x.pathname.replace(/\/viewform.*$/,"/formResponse"),n:m.NAME,o:m.ORDER,r:m["5"],t:m.REVIEW}}catch(e){}})();
+$("rvbtn").onclick=function(){if(!RF){window.open($("rvbtn").dataset.wa,"_blank");return}$("rvf").hidden=!$("rvf").hidden};
+$("rf").onsubmit=function(e){e.preventDefault();var msg=$("rmsg");if($("rh").value)return;var last=0;try{last=+localStorage.getItem("rvlast")||0}catch(x){}
+if(Date.now()-last<60000){msg.textContent="Please wait a minute before posting again.";return}
+var name=$("rn").value.trim().slice(0,40),ord=$("ro").value.trim().slice(0,60),st=$("rr").value,txt=$("rt").value.trim().slice(0,300);
+if(!name||txt.length<5){msg.textContent="Please add your name and a short review.";return}
+var b=new URLSearchParams();b.append(RF.n,name);if(RF.o)b.append(RF.o,ord);if(RF.r)b.append(RF.r,st);b.append(RF.t,txt);msg.textContent="Posting...";
+fetch(RF.a,{method:"POST",mode:"no-cors",body:b}).then(function(){try{localStorage.setItem("rvlast",Date.now())}catch(x){}
+REVIEWS.unshift({name:name,tag:ord,stars:+st,text:txt});drawRev();$("rf").reset();$("rvf").hidden=true;msg.textContent="";$("rvbtn").textContent="Thank you! Your review is up \u2665"}).catch(function(){msg.textContent="Could not post. Message me on WhatsApp instead.";window.open($("rvbtn").dataset.wa,"_blank")})};
 /* ===== LIVE EDITING FROM GOOGLE SHEET ===== */
-var SHEET_ID="183dZx3kI0S7AsnRupbG717nhMZG_kabqn71i1emtxRc"; // see the guide: the long code in your Google Sheet link
+var SHEET_ID=window.SHEET_ID||"PASTE_YOUR_SHEET_ID_HERE"; // see the guide: the long code in your Google Sheet link
 function parseCSV(t){var rows=[],r=[],f="",q=false,i,ch;for(i=0;i<t.length;i++){ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}else if(ch=='"')q=true;else if(ch==","){r.push(f);f=""}else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;r.push(f);f="";rows.push(r);r=[]}else f+=ch}if(f!==""||r.length){r.push(f);rows.push(r)}
  if(!rows.length)return[];var h=rows[0].map(function(x){return x.trim().toLowerCase()});return rows.slice(1).filter(function(r){return r.some(function(x){return x.trim()})}).map(function(r){var o={};h.forEach(function(k,j){o[k]=(r[j]||"").trim()});return o})}
 function tab(name){return fetch("https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&sheet="+encodeURIComponent(name)).then(function(r){if(!r.ok)throw 0;return r.text()}).then(parseCSV)}
 function fixImg(u){var m=u.match(/drive\.google\.com\/file\/d\/([^\/]+)/)||u.match(/drive\.google\.com\/open\?id=([^&]+)/);return m?"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1000":u}
 function replaceText(pairs){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode.nodeName;return /SCRIPT|STYLE|NOSCRIPT|TEXTAREA/.test(p)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,list=[];while(n=w.nextNode())list.push(n);list.forEach(function(n){pairs.forEach(function(p){if(p.find&&n.nodeValue.indexOf(p.find)>-1)n.nodeValue=n.nodeValue.split(p.find).join(p.replace)})})}
-if(SHEET_ID.indexOf("PASTE")<0){
- tab("Artworks").then(function(r){ARTS=r.filter(function(x){return x.title&&!/^(hide|hidden)$/i.test(x.status||"")}).map(function(x){return{src:fixImg(x.image||""),title:x.title,price:parseInt((x.price||"").replace(/[^0-9]/g,""),10)||0,sold:/^sold$/i.test(x.status||"")}});drawShop()}).catch(function(){});
+if(SHEET_ID&&SHEET_ID.indexOf("PASTE")<0){
+ tab("Artworks").then(function(r){ARTS=r.filter(function(x){return x.title&&!/^(hide|hidden)$/i.test(x.status||"")}).map(function(x){return{src:fixImg(x.image||""),title:x.title,price:parseInt((x.price||"").replace(/[^0-9]/g,""),10)||0,sold:/^sold$/i.test(x.status||"")}});setBounds();drawShop()}).catch(function(){});
  tab("Gallery").then(function(r){WORKS=r.filter(function(x){return x.label||x.image}).map(function(x){return{src:fixImg(x.image||""),label:x.label||"Drawing"}});drawWorks()}).catch(function(){});
- tab("Reviews").then(function(r){REVIEWS=r.filter(function(x){return x.text}).map(function(x){return{name:x.name||"Customer",tag:x.tag||"",stars:Math.max(1,Math.min(5,parseInt(x.stars,10)||5)),text:x.text}});drawRev()}).catch(function(){});
+ Promise.all([tab("Reviews").catch(function(){return[]}),tab("Form Responses 1").catch(function(){return[]})]).then(function(a){
+ var man=a[0].filter(function(x){return x.text}).map(function(x){return{name:x.name||"Customer",tag:x.tag||"",stars:Math.max(1,Math.min(5,parseInt(x.stars,10)||5)),text:x.text}});
+ var fr=a[1].map(function(x){var o={name:"Customer",tag:"",stars:5,text:"",hide:""};for(var k in x){var v=x[k];if(/hide/.test(k))o.hide=v;else if(/name/.test(k))o.name=v||"Customer";else if(/order/.test(k))o.tag=v;else if(/rating|star/.test(k))o.stars=Math.max(1,Math.min(5,parseInt(v,10)||5));else if(/review/.test(k))o.text=v}return o}).filter(function(o){return o.text&&!o.hide}).reverse();
+ REVIEWS=fr.concat(man);drawRev()});
  tab("Prices").then(function(r){var m={};r.forEach(function(x){var v=parseInt((x.price||"").replace(/[^0-9]/g,""),10);if(x.item&&v>=0)m[x.item.toLowerCase()]=v});
   document.querySelectorAll("[data-p]").forEach(function(e){var v=m[e.dataset.p];if(v!=null)e.textContent=e.dataset.pre+v});
   if(m.exp!=null)PX.exp=m.exp;if(m.rec!=null)PX.rec=m.rec;calc();
-  var map={pencil:"Pencil portrait",pen:"Pen sketch portrait",anime:"Anime / cartoon art",polaroid:"Polaroid portrait",acrylic:"Acrylic / A4 anime sketch",etched:"Etched moments / custom memory sketch",exp:"Engineering: single experiment",rec:"Engineering: complete record / whole book"};
+  var map={pencil:"Pencil portrait",pen:"Pen sketch portrait",anime:"Anime / cartoon art",polaroid:"Polaroid portrait",acrylic:"Acrylic / A4 anime sketch",etched:"Etched moments / custom memory sketch",dface:"Digital face sketch",dcolour:"Digital colour sketch",dcartoon:"Digital cartoon art",dmemory:"Digital memory sketch",exp:"Engineering: single experiment",rec:"Engineering: complete record / whole book"};
   for(var i=0;i<s.options.length;i++){var o=s.options[i];for(var k in map)if(map[k]===o.text&&m[k]!=null)o.value=m[k]+"|"+o.text}est()}).catch(function(){});
  tab("Wording").then(function(r){replaceText(r.map(function(x){return{find:x["original text"]||x.find,replace:x["new text"]||x.replace||""}}))}).catch(function(){});
 }
