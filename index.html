@@ -555,8 +555,8 @@ var b=document.createElement("a");b.className="btn wa";b.textContent="Buy this";
 b.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I am interested in your artwork \""+a.title+"\""+(a.price?" (listed at \u20B9"+a.price+")":"")+". Is it still available?");
 if(a.sold){b.textContent="Sold";b.removeAttribute("href");b.removeAttribute("target");b.style.opacity=".5";b.style.pointerEvents="none"}d.appendChild(t);d.appendChild(h);d.appendChild(p);d.appendChild(b);sh.appendChild(d)});$("pcount").textContent=sh.children.length?"Showing "+sh.children.length+" of "+ARTS.length+" artworks":"No artworks in this range. Try a wider budget.";sh.scrollLeft=0;sh.dispatchEvent(new Event("scroll"))}rail(sh);setBounds();drawShop();
 $("bg").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I like one of your artworks and want to talk about the price.");
-$("rev").href="https://docs.google.com/forms/d/e/1FAIpQLSfKZrMVuV9K35YSrrxEC9wgcWX-zWRLtP579Vt9aNr-iSV07w/viewform?usp=pp_url";
- $("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I saw your art website and want to order a drawing.");$("ig").href=IG;
+$("rev").href="https://docs.google.com/forms/d/e/1FAIpQLSfKZrMVuV9K35YSrrxEC9wgcWX-zWRLtP579Vt9aNr-iSV07w/viewform";
+$("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I saw your art website and want to order a drawing.");$("ig").href=IG;
 var s=$("s"),p=$("p");function est(){var v=s.value.split("|")[0];p.textContent=v==="0"?"Ask me \u2726":"from \u20B9"+v}s.onchange=est;est();
 var via="wa";document.querySelectorAll("[data-via]").forEach(function(b){b.addEventListener("click",function(){via=b.dataset.via})});
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
