@@ -365,7 +365,7 @@ header b button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <div class="art" data-a="c"></div>
 <div class="in">
 <h2 class="px">LET’S <em>TALK</em></h2>
-<p class="quote">Slide into my DMs, bestie. I reply faster than your situationship ✦</p>
+<p class="quote">Got an idea or a question? Message me and I’ll reply as soon as I can ✦</p>
 <div class="card">
 <p style="margin:0 0 8px">Chat with me directly</p>
 <a class="btn wa" id="wa" href="https://wa.me/919344799329?text=Hi!%20I%20saw%20your%20art%20website%20and%20want%20to%20order%20a%20drawing." target="_blank" rel="noopener">WhatsApp +91 93447 99329</a>
@@ -537,6 +537,7 @@ tr.addEventListener("touchend",function(){pl.classList.remove("drag");pl.style.t
 // gallery, links, form
 var g=$("gal");function drawWorks(){g.innerHTML="";WORKS.forEach(function(w){var d=document.createElement("div");d.className="tile";if(w.src){var im=document.createElement("img");im.src=w.src;im.alt=w.label;d.appendChild(im)}else{d.textContent=w.label}g.appendChild(d)})}drawWorks();
 rail(g);
+
 var rv=$("rvs");function drawRev(){rv.innerHTML="";if(!REVIEWS.length){rv.innerHTML='<div class="card rv"><p>No reviews yet. Be the first to share your glow \u2665</p></div>';return}REVIEWS.forEach(function(r){var d=document.createElement("div");d.className="card rv";var st="";for(var i=0;i<5;i++)st+=i<r.stars?"\u2605":"\u2606";
 d.innerHTML='<div class="st">'+st+'</div><p></p><small></small>';d.querySelector("p").textContent=r.text;d.querySelector("small").textContent=r.name+" · "+r.tag;rv.appendChild(d)})}drawRev();
 var rs=$("rsp"),sc=["\u2726","\u2727","\u2022"];for(var q=0;q<18;q++){var si=document.createElement("i");si.textContent=sc[q%3];si.style.cssText="left:"+Math.random()*95+"%;top:"+Math.random()*95+"%;font-size:"+(7+Math.random()*7)+"px;animation-delay:"+Math.random()*3+"s;animation-duration:"+(1.6+Math.random()*1.8)+"s";rs.appendChild(si)}
@@ -554,7 +555,7 @@ var b=document.createElement("a");b.className="btn wa";b.textContent="Buy this";
 b.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I am interested in your artwork \""+a.title+"\""+(a.price?" (listed at \u20B9"+a.price+")":"")+". Is it still available?");
 if(a.sold){b.textContent="Sold";b.removeAttribute("href");b.removeAttribute("target");b.style.opacity=".5";b.style.pointerEvents="none"}d.appendChild(t);d.appendChild(h);d.appendChild(p);d.appendChild(b);sh.appendChild(d)});$("pcount").textContent=sh.children.length?"Showing "+sh.children.length+" of "+ARTS.length+" artworks":"No artworks in this range. Try a wider budget.";sh.scrollLeft=0;sh.dispatchEvent(new Event("scroll"))}rail(sh);setBounds();drawShop();
 $("bg").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I like one of your artworks and want to talk about the price.");
-$("rev").href="https://docs.google.com/forms/d/e/1FAIpQLSfKZrMVuV9K35YSrrxEC9wgcWX-zWRLtP579Vt9aNr-iSV07w/viewform";
+$("rvbtn").dataset.wa="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I want to leave a review for Fluorescent Ink:\nName: \nWhat I ordered: \nMy review: ");
 $("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi! I saw your art website and want to order a drawing.");$("ig").href=IG;
 var s=$("s"),p=$("p");function est(){var v=s.value.split("|")[0];p.textContent=v==="0"?"Ask me \u2726":"from \u20B9"+v}s.onchange=est;est();
 var via="wa";document.querySelectorAll("[data-via]").forEach(function(b){b.addEventListener("click",function(){via=b.dataset.via})});
